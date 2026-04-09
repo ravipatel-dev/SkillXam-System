@@ -1,0 +1,74 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f")
+    no
+}
+
+
+/* NAVBAR */
+nav{
+    background:#fff;
+    padding:15px 40px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+nav h2{
+    color:#1E90FF;
+}
+
+/* FORM CARD */
+.center-box{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top:80px;
+}
+
+.card{
+    background:#fff;
+    padding:30px;
+    width:360px;
+    border-radius:14px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card h2{
+    text-align:center;
+    color:#1E90FF;
+    margin-bottom:20px;
+}
+
+.card input,.card select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+.card button{
+    width:100%;
+    padding:12px;
+    background:#1E90FF;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.card button:hover{
+    background:#187bcd;
+}
+
+.show-pass{
+    font-size:14px;
+    margin:5px 0;
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Live Class</title>
+</head>
+
+<body style="text-align:center; font-family:Segoe UI">
+
+<h2>🔴 Live Class</h2>
+
+<video id="localVideo" autoplay muted style="width:300px;"></video>
+
+<script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+
+<script>
+const socket = io();
+const room = "class1";
+
+socket.emit("join", {room: room});
+
+navigator.mediaDevices.getUserMedia({video:true, audio:true})
+.then(stream=>{
+    document.getElementById("localVideo").srcObject = stream;
+})
+.catch(err=>{
+    alert("Camera access denied ❌");
+});
+</script>
+
+</body>
+</html>

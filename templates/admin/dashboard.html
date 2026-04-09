@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard | SkillXam</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* ===== PROFESSIONAL BACKGROUND ===== */
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: url("https://images.unsplash.com/photo-1504384308090-c894fdcc538d") no-repeat center center/cover;
+            position: relative;
+        }
+
+        /* DARK OVERLAY */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 0;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            padding: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 40px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(5px);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main {
+            flex: 1;
+            padding: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .topbar h1 {
+            color: white;
+            font-size: 28px;
+        }
+
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+
+        /* ===== CARDS ===== */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background: rgba(255,255,255,0.25);
+        }
+
+        .card h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>SkillXam Admin</h2>
+
+        <a href="/admin/pending-teachers">👨‍🏫 Pending Teachers</a>
+
+        <!-- ✅ Correct Teacher Dashboard View -->
+        <a href="/admin/view-teacher-dashboard">👨‍🏫Teacher Dashboard</a>
+        <a href="/templates/teacher/dashboard.html"></a>
+
+        <a href="/logout">🚪 Logout</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <div class="topbar">
+            <h1>Welcome {{ name }} 🔥</h1>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h2>{{ students }}</h2>
+                <p>Total Students</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ teachers }}</h2>
+                <p>Total Teachers</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ exams }}</h2>
+                <p>Total Exams</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

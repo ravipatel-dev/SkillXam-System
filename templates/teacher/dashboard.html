@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Dashboard | SkillXam</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI', sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f") no-repeat center center/cover;
+            position:relative;
+        }
+
+        body::before{
+            content:"";
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.65);
+            z-index:0;
+        }
+
+        nav{
+            position:relative;
+            z-index:1;
+            background:rgba(0,0,0,0.7);
+            padding:15px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            color:white;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin-left:20px;
+        }
+
+        .container{
+            position:relative;
+            z-index:1;
+            padding:60px 80px;
+            color:white;
+        }
+
+        .container h1{
+            margin-bottom:40px;
+            font-size:30px;
+            font-weight:400;
+        }
+
+        /* GRID FIXED */
+        .grid{
+            display:grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+            gap:30px;
+        }
+
+        /* ALL CARDS SAME SIZE */
+        .card{
+            background:rgba(255,255,255,0.15);
+            backdrop-filter:blur(15px);
+            padding:30px;
+            border-radius:15px;
+            text-align:center;
+            transition:0.3s;
+            box-shadow:0 10px 30px rgba(0,0,0,0.4);
+            min-height:180px;
+            display:flex;
+            flex-direction:column;
+            justify-content:space-between;
+        }
+
+        .card:hover{
+            transform:translateY(-8px);
+            background:rgba(255,255,255,0.25);
+        }
+
+        .card h3{
+            font-size:20px;
+            margin-bottom:10px;
+        }
+
+        .card p{
+            font-size:14px;
+            opacity:0.9;
+        }
+
+        .card a{
+            display:inline-block;
+            padding:10px 20px;
+            background:#0d6efd;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+            font-size:14px;
+            transition:0.3s;
+        }
+
+        .card a:hover{
+            background:#0b5ed7;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>SkillXam – Teacher</h2>
+    <div>
+        <a href="/logout">Logout</a>
+        <a href="/admin/dashboard" class="back-btn">Back</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1>Welcome, {{ name }}</h1>
+
+    <!-- 🔥 ALL CARDS INSIDE SAME GRID -->
+    <div class="grid">
+
+        <div class="card">
+            <h3>➕ Create Exam</h3>
+            <p>Create new online exam</p>
+            <a href="/teacher/create-exam">Create</a>
+        </div>
+
+        <div class="card">
+            <h3>❓ Add Questions</h3>
+            <p>Add MCQ / questions</p>
+            <a href="/teacher/add-question">Add</a>
+        </div>
+
+        <div class="card">
+            <h3>📊 Student Results</h3>
+            <p>View exam results</p>
+            <a href="/teacher/results">View</a>
+        </div>
+
+        <div class="card">
+            <h3>📂 Upload Exam</h3>
+            <p>Upload question file / PDF</p>
+            <a href="/teacher/upload-exam">Upload</a>
+        </div>
+
+        <!-- <div class="card">
+            <h3>🎥 Video Class</h3>
+            <p>Start live class</p>
+            <a href="/teacher/video-class">Start</a>
+        </div> -->
+
+        <!-- ✅ FIXED POSITION - SAME SIZE -->
+        <div class="card">
+            <h3>📢 Manage Exams</h3>
+            <p>Publish / Unpublish exams</p>
+            <a href="/teacher/manage-exams">Open</a>
+        </div>
+        <div class="card">
+            <h3>🎥 Create Live Meeting</h3>
+            <p>Start Live Meeting</p>
+            <a href="/teacher/create-meeting">🎥 Start</a>
+
+        </div>
+        <div class="card">
+            <h3>🎥 Join Live Meeting</h3>
+            <p>Start Live Meeting</p>
+            <a href="/student/live-meetings">🎥 Join</a>
+
+        </div>
+
+
+    </div>
+</div>
+
+</body>
+</html>

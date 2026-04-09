@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exam Details</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <!-- Student CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/student.css') }}">
+</head>
+
+<body class="exam-page">
+
+    <!-- Dark Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Main Content -->
+    <div class="exam-container">
+
+        <h1 class="exam-title">{{ exam.title }}</h1>
+
+        <div class="exam-card">
+            <p><strong>⏳ Duration:</strong> {{ exam.duration }} Minutes</p>
+            <p><strong>📚 Total Questions:</strong> {{ exam.total_questions }}</p>
+
+            <div class="warning-box">
+                ⚠️ Once you start the exam, timer will begin immediately.
+            </div>
+
+            <a href="{{ url_for('start_exam', exam_id=exam.id) }}" class="start-btn">
+                🚀 Start Exam
+            </a>
+
+            <a href="{{ url_for('student_exam') }}" class="back-btn">
+                ⬅ Back to Exams
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

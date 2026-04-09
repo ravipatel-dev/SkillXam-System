@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard | SkillXam</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI;
+    background:url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b") no-repeat center/cover;
+}
+
+/* NAVBAR */
+nav{
+    background:#0077cc;
+    color:white;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav h2{
+    margin:0;
+}
+
+.nav-right a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:600;
+}
+
+/* MAIN */
+.container{
+    padding:40px;
+}
+
+h1{
+    color:#111;
+}
+
+/* GRID */
+.grid{
+    display:flex;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:25px;
+    width:280px;
+    border-radius:14px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.15);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+/* BUTTON */
+.card a{
+    display:inline-block;
+    margin-top:15px;
+    background:#0077cc;
+    color:white;
+    padding:10px 20px;
+    border-radius:25px;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>SkillXam – Student</h2>
+
+    <!-- RIGHT SIDE -->
+    <div class="nav-right">
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+
+<h1>Welcome, {{ name }}</h1>
+
+<div class="grid">
+
+<!-- EXAMS -->
+<div class="card">
+    <h3>📝 Available Exams</h3>
+    <p>Start your online exam</p>
+    <a href="/student/exam">Start Exam</a>
+</div>
+
+<!-- RESULTS -->
+<div class="card">
+    <h3>📊 My Results</h3>
+    <p>View your exam results</p>
+    <a href="/student/results">View Results</a>
+</div>
+
+<!-- CERTIFICATE -->
+<div class="card">
+    <h3>📄 Certificates</h3>
+    <p>Download certificates</p>
+    <a href="/student/results">Download</a>
+
+</div>
+<div class="card">
+<h3>🎥Live-meeting</h3>
+    <p>Student Live Meeting </p>
+<a href="/student/live-meetings">🎥 Start</a>
+</div>
+</div>
+</div>
+
+</body>
+</html>

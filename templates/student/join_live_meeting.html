@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Join Live Meeting | SkillXam</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+/* ===== BACKGROUND ===== */
+body{
+    min-height:100vh;
+    background:url("https://images.unsplash.com/photo-1590658268037-6bf12165a8df")
+    no-repeat center center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+/* DARK OVERLAY */
+body::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.75);
+}
+
+/* ===== MAIN BOX ===== */
+.container{
+    position:relative;
+    z-index:1;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    padding:40px;
+    width:380px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,0.6);
+    color:white;
+}
+
+/* ===== LIVE BADGE ===== */
+.live-badge{
+    display:inline-block;
+    background:red;
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:14px;
+    margin-bottom:15px;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0.4;}
+    100%{opacity:1;}
+}
+
+/* ===== TITLE ===== */
+h2{
+    margin-bottom:15px;
+}
+
+/* ===== TEXT ===== */
+p{
+    margin-bottom:10px;
+    opacity:0.9;
+}
+
+/* ===== JOIN BUTTON ===== */
+.join-btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:12px 30px;
+    background:linear-gradient(45deg,#ff416c,#ff4b2b);
+    color:white;
+    text-decoration:none;
+    border-radius:25px;
+    font-size:16px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.join-btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* ===== BACK BUTTON ===== */
+.back-btn{
+    display:block;
+    margin-top:20px;
+    color:#ddd;
+    text-decoration:none;
+}
+
+.back-btn:hover{
+    color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LIVE BADGE -->
+    <div class="live-badge">🔴 LIVE</div>
+
+    <!-- MEETING DETAILS -->
+    <h2>{{ meeting.title }}</h2>
+
+    <p>👨‍🏫 Teacher: {{ meeting.name }}</p>
+
+    <p>Click below to join the live class</p>
+
+    <!-- JOIN BUTTON -->
+    <a href="{{ meeting.meet_link }}" target="_blank" class="join-btn">
+        ▶ Join Now
+    </a>
+
+    <!-- BACK -->
+    <a href="/student/live-meetings" class="back-btn">⬅ Back</a>
+
+</div>
+
+</body>
+</html>

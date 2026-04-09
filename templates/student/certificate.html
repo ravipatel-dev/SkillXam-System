@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Certificate</title>
+
+<style>
+
+@page {
+    size: A4 landscape;
+    margin: 0;
+}
+
+body{
+    margin:0;
+    background:#ffffff;
+    font-family:'Times New Roman', serif;
+}
+
+/* OUTER FRAME */
+.outer-frame{
+    width:1120px;
+    height:720px;
+    margin:20px auto;
+    padding:15px;
+    border:8px solid #2f60d3;
+    box-sizing:border-box;
+    position:relative;
+}
+
+/* INNER FRAME */
+.inner-frame{
+    width:100%;
+    height:100%;
+    border:3px solid #2f60d3;
+    padding:40px 60px;
+    box-sizing:border-box;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+/* WATERMARK */
+.watermark{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:350px;
+    opacity:0.15;
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+}
+
+.logo{
+    width:90px;
+    margin-bottom:5px;
+}
+
+.header h1{
+    font-size:38px;
+    color:#2f60d3;
+    margin:5px 0;
+    letter-spacing:1px;
+}
+
+/* CONTENT */
+.content{
+    text-align:center;
+}
+
+.content p{
+    font-size:16px;
+    margin:6px 0;
+}
+
+.name{
+    font-size:30px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.exam-title{
+    font-size:18px;
+    font-weight:bold;
+    margin:5px 0;
+}
+
+/* SIGNATURE */
+.signatures{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-top:20px;
+}
+
+.sign-box{
+    text-align:center;
+    width:250px;
+}
+
+.signature-img{
+    width:140px;
+    height:auto;
+    display:block;
+    margin:0 auto 5px auto;
+}
+
+.sign-line{
+    border-top:1px dotted black;
+    width:150px;
+    margin:4px auto;
+}
+
+.footer-id{
+    text-align:center;
+    font-size:14px;
+    margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+<div class="outer-frame">
+
+    <!-- WATERMARK -->
+    <img src="{{ request.host_url }}static/images/SkillXam_logo.png" class="watermark">
+
+    <div class="inner-frame">
+
+        <!-- HEADER -->
+        <div class="header">
+            <img src="{{ request.host_url }}static/images/SkillXam_logo.png" class="logo">
+            <h1>Certificate of Achievement</h1>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+            <p>This certificate is proudly presented to</p>
+
+            <div class="name">{{ name }}</div>
+
+            <p>In recognition of outstanding performance and successful completion of</p>
+
+            <div class="exam-title">{{ exam }}</div>
+
+            <p>conducted by <b>SkillXam Learning Platform</b>.</p>
+
+            <p>The candidate has demonstrated dedication and commitment throughout the assessment.</p>
+
+            <p><b>Final Score: {{ score }} / {{ total }}</b></p>
+
+            <p>Awarded on {{ date }}</p>
+        </div>
+
+        <!-- SIGNATURES -->
+        <div class="signatures">
+
+            <div class="sign-box">
+                <!-- <img src="{{ request.host_url }}static/images/shruti.png" class="signature-img"> -->
+                <!-- <div class="sign-line"></div> -->
+                <!-- <b>Mrs.Shruti Patil</b><br> -->
+                  <img src="{{ request.host_url }}static/images/nitesh_signature_white.png" class="signature-img">
+                 <div class="sign-line"></div>
+                  <b>Mr.Nitesh Sir</b><br>
+                Exam Authority
+            </div>
+
+            <div class="sign-box">
+                <img src="{{ request.host_url }}static/images/ravi_sign.png" class="signature-img">
+                <div class="sign-line"></div>
+                <b>Ravi Patel</b><br>
+                SkillXam Director
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

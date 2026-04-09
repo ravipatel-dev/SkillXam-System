@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Exams | SkillXam</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f9ff;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+        button {
+            padding: 8px 15px;
+            background: #0077cc;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>📘 Available Exams</h2>
+
+{% for exam in exams %}
+    <div class="card">
+        <h3>{{ exam.title }}</h3>
+        <p><b>Duration:</b> {{ exam.duration }} Minutes</p>
+
+        <!-- 🔥 Correct Link -->
+        <a href="{{ url_for('exam_details', exam_id=exam.id) }}">
+            <button>Start Exam</button>
+        </a>
+    </div>
+{% else %}
+    <p>No exams available.</p>
+{% endfor %}
+
+<br>
+<a href="/student/dashboard">⬅ Back to Dashboard</a>
+<script>
+document.getElementById("startExamBtn").addEventListener("click", function() {
+    document.body.classList.add("exam-background");
+});
+</script>
+
+</body>
+</html>

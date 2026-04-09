@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Student Results | SkillXam</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Segoe UI, sans-serif;
+        }
+
+        body{
+            background:url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b") no-repeat center center/cover;
+        }
+
+        .overlay{
+            background:rgba(0,0,0,0.80);
+            min-height:100vh;
+            padding:50px;
+        }
+
+        h1{
+            color:white;
+            text-align:center;
+            margin-bottom:30px;
+            font-size:34px;
+        }
+
+        /* SEARCH BOX */
+        .search-box{
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        .search-box input{
+            width:350px;
+            padding:12px;
+            border-radius:8px;
+            border:none;
+            font-size:14px;
+        }
+
+        .table-box{
+            background:white;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 15px 40px rgba(0,0,0,0.5);
+            overflow-x:auto;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th, td{
+            padding:14px;
+            text-align:center;
+        }
+
+        th{
+            background:#0d6efd;
+            color:white;
+            font-size:14px;
+        }
+
+        tr:nth-child(even){
+            background:#f2f2f2;
+        }
+
+        tr:hover{
+            background:#e9f2ff;
+        }
+
+        .pass{
+            color:green;
+            font-weight:bold;
+        }
+
+        .fail{
+            color:red;
+            font-weight:bold;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:30px;
+            background:#0d6efd;
+            color:white;
+            padding:12px 20px;
+            text-decoration:none;
+            border-radius:8px;
+        }
+
+        .btn:hover{
+            background:#0b5ed7;
+        }
+    </style>
+</head>
+
+<body>
+<div class="overlay">
+
+<h1>📊 All Student Results</h1>
+
+<!-- 🔍 SEARCH -->
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search by Name / Email / Student ID..." onkeyup="searchTable()">
+</div>
+
+<div class="table-box">
+<table id="resultsTable">
+    <tr>
+        <th>Student ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Exam</th>
+        <th>Score</th>
+        <th>Status</th>
+        <th>Date</th>
+    </tr>
+
+    {% for r in results %}
+    <tr>
+        <td>{{ r.student_uid }}</td>
+        <td>{{ r.name }}</td>
+        <td>{{ r.email }}</td>
+        <td>{{ r.title }}</td>
+        <td>{{ r.score }} / {{ r.total }}</td>
+
+        {% if r.score >= (r.total / 2) %}
+            <td class="pass">PASS</td>
+        {% else %}
+            <td class="fail">FAIL</td>
+        {% endif %}
+
+        <td>{{ r.created_at }}</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+
+<div style="text-align:center;">
+<a href="/teacher/dashboard" class="btn">⬅ Back to Dashboard</a>
+</div>
+
+</div>
+
+<!-- 🔥 LIVE SEARCH SCRIPT -->
+<script>
+function searchTable() {
+    let input = document.getElementById("searchInput");
+    let filter = input.value.toLowerCase();
+    let table = document.getElementById("resultsTable");
+    let tr = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < tr.length; i++) {
+        let rowText = tr[i].innerText.toLowerCase();
+        tr[i].style.display = rowText.includes(filter) ? "" : "none";
+    }
+}
+</script>
+
+</body>
+</html>

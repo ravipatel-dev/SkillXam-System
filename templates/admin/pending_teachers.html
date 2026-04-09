@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pending Teachers | SkillXam</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* ===== BACKGROUND IMAGE ===== */
+        body {
+            min-height: 100vh;
+            background: url("https://images.unsplash.com/photo-1557804506-669a67965ba0") no-repeat center center/cover;
+            position: relative;
+        }
+
+        /* DARK OVERLAY */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 0;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            color: white;
+        }
+
+        .navbar h2 {
+            font-weight: 500;
+        }
+
+        .back-btn {
+            background: #0d6efd;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #0b5ed7;
+            transform: translateY(-2px);
+        }
+
+        /* ===== PAGE TITLE ===== */
+        .page-title {
+            text-align: center;
+            margin-top: 40px;
+            color: white;
+            font-size: 28px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ===== GLASS TABLE ===== */
+        .table-container {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        table {
+            width: 85%;
+            border-collapse: collapse;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: center;
+            color: white;
+        }
+
+        th {
+            background: rgba(0,0,0,0.7);
+            font-weight: 600;
+        }
+
+        tr {
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.08);
+        }
+
+        /* ===== BUTTONS ===== */
+        .approve {
+            background: #28a745;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: 0.3s;
+            margin-right: 8px;
+        }
+
+        .reject {
+            background: #dc3545;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .approve:hover {
+            background: #218838;
+            transform: scale(1.05);
+        }
+
+        .reject:hover {
+            background: #c82333;
+            transform: scale(1.05);
+        }
+
+        @media(max-width:768px){
+            table{
+                width:95%;
+            }
+
+            .navbar{
+                padding:15px 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <h2>SkillXam Admin Panel</h2>
+        <a href="/admin/dashboard" class="back-btn">⬅ Back to Dashboard</a>
+    </div>
+
+    <!-- PAGE TITLE -->
+    <div class="page-title">
+        Pending Teachers Approval
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-container">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Action</th>
+            </tr>
+
+            {% for t in teachers %}
+            <tr>
+                <td>{{ t.id }}</td>
+                <td>{{ t.name }}</td>
+                <td>{{ t.email }}</td>
+                <td>
+                    <a href="/admin/approve-teacher/{{ t.id }}" class="approve">Approve</a>
+                    <a href="/admin/reject-teacher/{{ t.id }}" class="reject">Reject</a>
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    </div>
+
+</body>
+</html>

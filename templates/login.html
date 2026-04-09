@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SkillXam | Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI', sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f") no-repeat center center/cover;
+            position:relative;
+        }
+
+        /* Dark overlay */
+        body::before{
+            content:"";
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.65);
+            z-index:0;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav{
+            position:relative;
+            z-index:1;
+            padding:20px 50px;
+            background:rgba(0,0,0,0.5);
+            color:white;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            padding:8px 15px;
+            border-radius:6px;
+            background:#0d6efd;
+            transition:0.3s;
+        }
+
+        nav a:hover{
+            background:#0b5ed7;
+        }
+
+        .center-box{
+            position:relative;
+            z-index:1;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:85vh;
+        }
+
+        .card{
+            background:rgba(255,255,255,0.15);
+            backdrop-filter:blur(15px);
+            padding:40px;
+            width:350px;
+            border-radius:15px;
+            box-shadow:0 15px 35px rgba(0,0,0,0.5);
+            text-align:center;
+            color:white;
+        }
+
+        .card h2{
+            margin-bottom:25px;
+            font-weight:500;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin-top:12px;
+            border:none;
+            border-radius:8px;
+            outline:none;
+        }
+
+        .show-pass{
+            text-align:left;
+            margin-top:10px;
+            font-size:14px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            margin-top:20px;
+            background:#0d6efd;
+            color:white;
+            border:none;
+            border-radius:8px;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#0b5ed7;
+            transform:translateY(-2px);
+        }
+
+        .error{
+            margin-top:15px;
+            color:#ff4d4d;
+            font-size:14px;
+        }
+
+        .register-link{
+            margin-top:15px;
+            font-size:14px;
+        }
+
+        .register-link a{
+            color:#00d4ff;
+            text-decoration:none;
+        }
+
+        .register-link a:hover{
+            text-decoration:underline;
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <h2>SkillXam</h2>
+    <a href="/register">Register</a>
+</nav>
+
+<div class="center-box">
+    <div class="card">
+        <h2>Login</h2>
+
+        <form method="post">
+            <input type="email" name="email" placeholder="Email" required>
+
+            <input type="password" id="pass" name="password" placeholder="Password" required>
+
+            <div class="show-pass">
+                <input type="checkbox" onclick="toggle()"> Show Password
+            </div>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p class="error">{{ message }}</p>
+
+        <div class="register-link">
+            Don’t have an account? <a href="/register">Register here</a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function toggle(){
+    let p = document.getElementById("pass");
+    p.type = (p.type === "password") ? "text" : "password";
+}
+</script>
+
+</body>
+</html>

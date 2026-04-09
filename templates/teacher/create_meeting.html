@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Create Live Meeting | SkillXam</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+/* ===== BACKGROUND ===== */
+body{
+    min-height:100vh;
+    background:url("https://images.unsplash.com/photo-1593642634367-d91a135587b5")
+    no-repeat center center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+/* DARK OVERLAY */
+body::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(120deg, rgba(0,0,0,0.7), rgba(0,0,0,0.85));
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container{
+    position:relative;
+    z-index:1;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    padding:45px;
+    width:400px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 25px 70px rgba(0,0,0,0.6);
+    color:white;
+}
+
+/* TITLE */
+h2{
+    margin-bottom:25px;
+    font-size:28px;
+    letter-spacing:1px;
+}
+
+/* LABEL */
+label{
+    display:block;
+    text-align:left;
+    margin-bottom:6px;
+    font-size:14px;
+    opacity:0.9;
+}
+
+/* INPUT */
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:18px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    font-size:14px;
+    background:rgba(255,255,255,0.95);
+}
+
+/* INPUT FOCUS */
+input:focus{
+    border:2px solid #ff4b2b;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:13px;
+    background:linear-gradient(45deg,#ff416c,#ff4b2b);
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 12px 30px rgba(0,0,0,0.6);
+}
+
+/* BACK BUTTON */
+.back-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:10px 18px;
+    background:#1dd1a1;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:#10ac84;
+}
+
+/* SMALL TEXT */
+.note{
+    font-size:12px;
+    margin-top:10px;
+    opacity:0.7;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🎥 Create Live Meeting</h2>
+
+    <form method="post">
+
+        <label>Meeting Title</label>
+        <input type="text" name="title" placeholder="Enter Meeting Title" required>
+
+        <label>Meeting Link</label>
+        <input type="text" name="meet_link" placeholder="Paste Google Meet / Zoom link" required>
+
+        <button type="submit">🚀 Create Meeting</button>
+
+    </form>
+
+    <p class="note">Use Google Meet or Zoom link</p>
+
+    <a href="/teacher/dashboard" class="back-btn">⬅ Back</a>
+
+</div>
+
+</body>
+</html>

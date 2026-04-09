@@ -1,0 +1,117 @@
+/* ===== GLOBAL RESET ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+/* ===== BODY BACKGROUND ===== */
+
+body {
+    min-height: 100vh;
+    width: 100%;
+    background: url("https://images.unsplash.com/photo-1513258496099-48168024aec0")
+                no-repeat center center;
+    background-size: cover;   /* 🔥 Important Fix */
+    position: relative;
+    color: white;
+    overflow-x: hidden;       /* Prevent horizontal shrink */
+}
+
+/* ===== DARK OVERLAY ===== */
+
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;                 /* Shorter & safer than top/left/width/height */
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 0;
+}
+
+/* ===== NAVBAR ===== */
+
+nav {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: rgba(0, 0, 0, 0.6);
+    width: 100%;
+}
+
+nav h2 {
+    font-size: 26px;
+    font-weight: 600;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #0d6efd;
+}
+
+/* ===== HERO SECTION ===== */
+
+.hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;      /* 🔥 Full screen fix */
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+/* ===== MAIN HEADING ===== */
+
+.hero h1 {
+    font-size: 52px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+/* ===== SUBTITLE ===== */
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 35px;
+    opacity: 0.9;
+}
+
+/* ===== BUTTONS ===== */
+
+.hero a {
+    display: inline-block;
+    padding: 12px 30px;
+    margin: 10px;
+    background: #0d6efd;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: 0.3s ease;
+}
+
+.hero a:hover {
+    background: #0b5ed7;
+    transform: translateY(-3px);
+}

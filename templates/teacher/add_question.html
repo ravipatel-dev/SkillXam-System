@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Add Question | SkillXam</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:url("https://images.unsplash.com/photo-1497633762265-9d179a990aa6") no-repeat center center/cover;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+/* Dark overlay */
+body::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.65);
+    z-index:0;
+}
+
+.box{
+    position:relative;
+    z-index:1;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    max-width:650px;
+    width:100%;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+    color:white;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    font-weight:500;
+}
+
+.exam-info{
+    text-align:center;
+    margin-bottom:20px;
+    font-size:14px;
+    opacity:0.9;
+}
+
+input, textarea, select{
+    width:100%;
+    padding:12px;
+    margin-top:12px;
+    border-radius:8px;
+    border:none;
+    outline:none;
+    font-size:14px;
+}
+
+textarea{
+    min-height:100px;
+    resize:none;
+}
+
+select{
+    cursor:pointer;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:18px;
+    background:#0d6efd;
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0b5ed7;
+    transform:translateY(-2px);
+}
+
+a{
+    display:block;
+    margin-top:20px;
+    text-align:center;
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    opacity:0.9;
+}
+
+a:hover{
+    text-decoration:underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>📝 Add Question (MCQ)</h2>
+
+    <div class="exam-info">
+        Adding questions for Exam ID: {{ exam_id }}
+    </div>
+
+    <form method="post">
+
+        <input type="hidden" name="exam_id" value="{{ exam_id }}">
+
+        <textarea name="question" placeholder="Enter Question" required></textarea>
+
+        <input type="text" name="option_a" placeholder="Option A" required>
+        <input type="text" name="option_b" placeholder="Option B" required>
+        <input type="text" name="option_c" placeholder="Option C" required>
+        <input type="text" name="option_d" placeholder="Option D" required>
+
+        <select name="correct_option" required>
+            <option value="">Select Correct Option</option>
+            <option value="A">Option A</option>
+            <option value="B">Option B</option>
+            <option value="C">Option C</option>
+            <option value="D">Option D</option>
+        </select>
+
+        <button type="submit">Add Question</button>
+    </form>
+
+    <a href="/teacher/dashboard">⬅ Back to Dashboard</a>
+</div>
+
+</body>
+</html>
